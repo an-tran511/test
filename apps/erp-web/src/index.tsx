@@ -1,7 +1,10 @@
+import { theme } from '@/lib/theme';
+import { routeTree } from '@/routeTree.gen';
+import { MantineProvider } from '@mantine/core';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { routeTree } from './routeTree.gen';
+import '@/index.css';
 
 const router = createRouter({
   routeTree,
@@ -22,7 +25,9 @@ if (rootEl) {
   const root = ReactDOM.createRoot(rootEl);
   root.render(
     <React.StrictMode>
-      <RouterProvider router={router} />
+      <MantineProvider theme={theme}>
+        <RouterProvider router={router} />
+      </MantineProvider>
     </React.StrictMode>,
   );
 }
