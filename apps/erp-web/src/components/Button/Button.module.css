@@ -1,0 +1,34 @@
+/* ===================================================== */
+/* Radix-like size tokens (override Mantine defaults)    */
+/* ===================================================== */
+
+.root {
+  /* --- Normal heights (Radix rhythm) --- */
+  --button-height-xs: 24px; /* Radix size 1 */
+  --button-height-sm: 32px; /* Radix size 2 */
+  --button-height-md: 40px; /* Radix size 3 */
+  --button-height-lg: 48px; /* Radix size 4 */
+  --button-height-xl: 48px; /* no true Radix XL */
+
+  /* --- Compact heights (dense UI) --- */
+  --button-height-compact-xs: 20px;
+  --button-height-compact-sm: 26px;
+  --button-height-compact-md: 32px;
+  --button-height-compact-lg: 36px;
+  --button-height-compact-xl: 36px;
+
+  /* --- Horizontal padding (tight, typography-first) --- */
+  --button-padding-x-xs: 8px;
+  --button-padding-x-sm: 10px;
+  --button-padding-x-md: 12px;
+  --button-padding-x-lg: 16px;
+  --button-padding-x-xl: 16px;
+
+  --button-padding-x-compact-xs: 6px;
+  --button-padding-x-compact-sm: 8px;
+  --button-padding-x-compact-md: 10px;
+  --button-padding-x-compact-lg: 12px;
+  --button-padding-x-compact-xl: 12px;
+
+  font-weight: 500;
+}

@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppshellRouteImport } from './routes/_appshell'
 import { Route as AppshellIndexRouteImport } from './routes/_appshell.index'
+import { Route as AppshellDirectoryHeaderRouteImport } from './routes/_appshell.directory/_header'
+import { Route as AppshellDirectoryHeaderIndexRouteImport } from './routes/_appshell.directory/_header.index'
 
 const AppshellRoute = AppshellRouteImport.update({
   id: '/_appshell',
@@ -21,24 +23,45 @@ const AppshellIndexRoute = AppshellIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppshellRoute,
 } as any)
+const AppshellDirectoryHeaderRoute = AppshellDirectoryHeaderRouteImport.update({
+  id: '/directory/_header',
+  path: '/directory',
+  getParentRoute: () => AppshellRoute,
+} as any)
+const AppshellDirectoryHeaderIndexRoute =
+  AppshellDirectoryHeaderIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppshellDirectoryHeaderRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppshellIndexRoute
+  '/directory': typeof AppshellDirectoryHeaderRouteWithChildren
+  '/directory/': typeof AppshellDirectoryHeaderIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppshellIndexRoute
+  '/directory': typeof AppshellDirectoryHeaderIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_appshell': typeof AppshellRouteWithChildren
   '/_appshell/': typeof AppshellIndexRoute
+  '/_appshell/directory/_header': typeof AppshellDirectoryHeaderRouteWithChildren
+  '/_appshell/directory/_header/': typeof AppshellDirectoryHeaderIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/directory' | '/directory/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/_appshell' | '/_appshell/'
+  to: '/' | '/directory'
+  id:
+    | '__root__'
+    | '/_appshell'
+    | '/_appshell/'
+    | '/_appshell/directory/_header'
+    | '/_appshell/directory/_header/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -61,15 +84,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppshellIndexRouteImport
       parentRoute: typeof AppshellRoute
     }
+    '/_appshell/directory/_header': {
+      id: '/_appshell/directory/_header'
+      path: '/directory'
+      fullPath: '/directory'
+      preLoaderRoute: typeof AppshellDirectoryHeaderRouteImport
+      parentRoute: typeof AppshellRoute
+    }
+    '/_appshell/directory/_header/': {
+      id: '/_appshell/directory/_header/'
+      path: '/'
+      fullPath: '/directory/'
+      preLoaderRoute: typeof AppshellDirectoryHeaderIndexRouteImport
+      parentRoute: typeof AppshellDirectoryHeaderRoute
+    }
   }
 }
 
+interface AppshellDirectoryHeaderRouteChildren {
+  AppshellDirectoryHeaderIndexRoute: typeof AppshellDirectoryHeaderIndexRoute
+}
+
+const AppshellDirectoryHeaderRouteChildren: AppshellDirectoryHeaderRouteChildren =
+  {
+    AppshellDirectoryHeaderIndexRoute: AppshellDirectoryHeaderIndexRoute,
+  }
+
+const AppshellDirectoryHeaderRouteWithChildren =
+  AppshellDirectoryHeaderRoute._addFileChildren(
+    AppshellDirectoryHeaderRouteChildren,
+  )
+
 interface AppshellRouteChildren {
   AppshellIndexRoute: typeof AppshellIndexRoute
+  AppshellDirectoryHeaderRoute: typeof AppshellDirectoryHeaderRouteWithChildren
 }
 
 const AppshellRouteChildren: AppshellRouteChildren = {
   AppshellIndexRoute: AppshellIndexRoute,
+  AppshellDirectoryHeaderRoute: AppshellDirectoryHeaderRouteWithChildren,
 }
 
 const AppshellRouteWithChildren = AppshellRoute._addFileChildren(

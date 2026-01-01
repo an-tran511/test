@@ -17,6 +17,7 @@
     "@mantine/hooks": "^8.3.10",
     "@tanstack/react-devtools": "^0.9.0",
     "@tanstack/react-router": "^1.144.0",
+    "lucide-react": "^0.562.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3"
   },
@@ -25,6 +26,7 @@
     "@ianvs/prettier-plugin-sort-imports": "^4.7.0",
     "@rsbuild/core": "^1.6.14",
     "@rsbuild/plugin-react": "^1.4.2",
+    "@rsbuild/plugin-svgr": "^1.2.3",
     "@rstest/core": "^0.7.2",
     "@tanstack/react-router-devtools": "^1.144.0",
     "@tanstack/router-plugin": "^1.145.2",

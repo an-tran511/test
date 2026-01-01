@@ -1,4 +1,5 @@
-import { createTheme } from '@mantine/core';
+import classes from '@/components/Button/Button.module.css';
+import { Button, createTheme } from '@mantine/core';
 
 export const theme = createTheme({
   colors: {
@@ -14,5 +15,11 @@ export const theme = createTheme({
       '#3a5890',
       '#2c4b80',
     ],
+  },
+  primaryColor: 'paleBlue',
+  components: {
+    Button: Button.extend({
+      classNames: classes,
+    }),
   },
 });
