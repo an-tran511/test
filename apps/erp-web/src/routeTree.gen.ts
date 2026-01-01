@@ -9,50 +9,75 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppshellRouteImport } from './routes/_appshell'
+import { Route as AppshellIndexRouteImport } from './routes/_appshell.index'
 
-const IndexRoute = IndexRouteImport.update({
+const AppshellRoute = AppshellRouteImport.update({
+  id: '/_appshell',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppshellIndexRoute = AppshellIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppshellRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppshellIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof AppshellIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_appshell': typeof AppshellRouteWithChildren
+  '/_appshell/': typeof AppshellIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
   to: '/'
-  id: '__root__' | '/'
+  id: '__root__' | '/_appshell' | '/_appshell/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppshellRoute: typeof AppshellRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_appshell': {
+      id: '/_appshell'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AppshellRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_appshell/': {
+      id: '/_appshell/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppshellIndexRouteImport
+      parentRoute: typeof AppshellRoute
     }
   }
 }
 
+interface AppshellRouteChildren {
+  AppshellIndexRoute: typeof AppshellIndexRoute
+}
+
+const AppshellRouteChildren: AppshellRouteChildren = {
+  AppshellIndexRoute: AppshellIndexRoute,
+}
+
+const AppshellRouteWithChildren = AppshellRoute._addFileChildren(
+  AppshellRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppshellRoute: AppshellRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
