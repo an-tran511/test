@@ -1,0 +1,53 @@
+tasks:
+  up:
+    command: "docker"
+    args: ["compose", "up", "-d", "db"]
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  down:
+    command: "docker"
+    args: ["compose", "down"]
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  reset:
+    command: docker
+    args: ["compose", "down", "-v"]
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  restart:
+    command: "docker"
+    args: ["compose", "down"]
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+    deps:
+      - down
+      - up
+
+  logs:
+    command: "docker"
+    args: ["compose", "logs", "-f", "db"]
+    options:
+      runFromWorkspaceRoot: true
+      cache: false
+
+  psql:
+    command: "docker"
+    args:
+      - "compose"
+      - "exec"
+      - "db"
+      - "psql"
+      - "-U"
+      - "erp_user"
+      - "-d"
+      - "erp_dev"
+    options:
+      runFromWorkspaceRoot: true
+      cache: false

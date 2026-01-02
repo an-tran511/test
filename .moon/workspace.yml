@@ -9,6 +9,7 @@ projects:
   server-infrastructure: "./crates/infrastructure"
   server-domain: "./crates/domain"
   server-shared: "./crates/shared"
+  infra-db: "./infra/db"
 
 vcs:
   manager: "git"

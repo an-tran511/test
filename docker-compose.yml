@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:18
+    container_name: erp-server-db
+    environment:
+      POSTGRES_DB: erp_dev
+      POSTGRES_USER: erp_user
+      POSTGRES_PASSWORD: erp_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:
