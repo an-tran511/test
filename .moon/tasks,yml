@@ -1,0 +1,5 @@
+tasks:
+  dev:
+    deps:
+      - server:dev
+      - web:dev

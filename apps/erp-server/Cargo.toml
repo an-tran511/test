@@ -1,0 +1,9 @@
+[package]
+name = "erp-server"
+version = "0.1.0"
+edition = "2024"
+
+
+[[bin]]
+name = "erp-server"
+path = "src/main.rs"

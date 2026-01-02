@@ -4,8 +4,8 @@ $schema: "./cache/schemas/workspace.json"
 # extends: './shared/workspace.yml'
 
 projects:
-  - "apps/*"
-  - "packages/*"
+  web: "./apps/erp-web"
+  server: "./apps/erp-server"
 
 vcs:
   manager: "git"

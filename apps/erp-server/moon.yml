@@ -1,0 +1,12 @@
+layer: "application"
+language: "rust"
+stack: backend
+tags:
+  - "rust"
+  - "axum"
+  - "sqlx"
+  - "utoipa"
+
+tasks:
+  dev:
+    command: "cargo run"
