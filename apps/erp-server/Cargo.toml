@@ -7,3 +7,21 @@ edition = "2024"
 [[bin]]
 name = "erp-server"
 path = "src/main.rs"
+
+[dependencies]
+infrastructure = { workspace = true }
+
+async-trait = { workspace = true }
+axum = { workspace = true }
+tokio = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+dotenvy = { workspace = true }
+utoipa = { workspace = true }
+utoipa-axum = { workspace = true }
+utoipa-scalar = { workspace = true }
+utoipauto = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }

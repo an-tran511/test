@@ -1,0 +1,13 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Van Phu Binh API",
+    "description": "API for managing Van Phu Binh Internal System",
+    "license": {
+      "name": ""
+    },
+    "version": "1.0.0"
+  },
+  "paths": {},
+  "components": {}
+}

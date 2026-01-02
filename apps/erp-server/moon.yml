@@ -10,3 +10,5 @@ tags:
 tasks:
   dev:
     command: "cargo run"
+    options:
+      envFile: ".env.dev"

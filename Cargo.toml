@@ -1,3 +1,51 @@
 [workspace]
 resolver = "2"
-members = ["apps/erp-server"]
+members = ["apps/erp-server", "crates/infrastructure"]
+
+[workspace.dependencies]
+infrastructure = { path = "crates/infrastructure" }
+
+# Async
+tokio = { version = "1.48.0", features = ["full"] }
+async-trait = "0.1.89"
+
+# Web
+axum = { version = "0.8.4", features = ["macros"] }
+tower-http = { version = "0.6.6", features = ["trace", "cors"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utilities
+dotenvy = "0.15"
+chrono = { version = "0.4.42", features = ["serde"] }
+uuid = { version = "1.19.0", features = ["v7", "serde"] }
+
+# Database
+sqlx = { version = "0.8.6", features = [
+  "runtime-tokio-rustls",
+  "postgres",
+  "uuid",
+  "chrono",
+] }
+
+# Serialization
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+
+# OpenAPI
+utoipa = { version = "5.4.0", features = [
+  "macros",
+  "axum_extras",
+  "debug",
+  "chrono",
+  "uuid",
+  "decimal",
+] }
+utoipa-axum = "0.2"
+utoipa-scalar = { version = "0.3", features = ["axum"] }
+utoipauto = { version = "0.2.0" }
+
+# Error
+thiserror = "2.0.12"
