@@ -8,6 +8,242 @@
     },
     "version": "1.0.0"
   },
-  "paths": {},
-  "components": {}
+  "paths": {
+    "/companies": {
+      "get": {
+        "tags": [
+          "Companies"
+        ],
+        "summary": "List companies with pagination",
+        "operationId": "list_companies",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "default": 1,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List companies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Generic API success response wrapper.",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "displayName",
+                          "partyType",
+                          "status",
+                          "identifiers"
+                        ],
+                        "properties": {
+                          "company": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "$ref": "#/components/schemas/CompanyProfile"
+                              }
+                            ]
+                          },
+                          "displayName": {
+                            "type": "string"
+                          },
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "identifiers": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/CompanyIdentifier"
+                            }
+                          },
+                          "partyType": {
+                            "$ref": "#/components/schemas/PartyType"
+                          },
+                          "status": {
+                            "$ref": "#/components/schemas/PartyStatus"
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Meta"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CompanyIdentifier": {
+        "type": "object",
+        "required": [
+          "id",
+          "identifierType",
+          "identifierValue",
+          "countryCode",
+          "isPrimary"
+        ],
+        "properties": {
+          "countryCode": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "identifierType": {
+            "type": "string"
+          },
+          "identifierValue": {
+            "type": "string"
+          },
+          "isPrimary": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CompanyProfile": {
+        "type": "object",
+        "required": [
+          "legalName",
+          "countryCode"
+        ],
+        "properties": {
+          "countryCode": {
+            "type": "string"
+          },
+          "incorporationDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "legalName": {
+            "type": "string"
+          }
+        }
+      },
+      "Meta": {
+        "type": "object",
+        "description": "Generic metadata container for non-data fields.",
+        "properties": {
+          "pagination": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PaginationMeta"
+              }
+            ]
+          }
+        }
+      },
+      "PaginationMeta": {
+        "type": "object",
+        "required": [
+          "page",
+          "pageSize",
+          "totalItems",
+          "totalPages",
+          "hasNext",
+          "hasPrevious"
+        ],
+        "properties": {
+          "hasNext": {
+            "type": "boolean"
+          },
+          "hasPrevious": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "totalItems": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "PartyStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "inactive",
+          "suspended",
+          "blocked"
+        ]
+      },
+      "PartyType": {
+        "type": "string",
+        "enum": [
+          "person",
+          "company"
+        ]
+      }
+    }
+  }
 }
