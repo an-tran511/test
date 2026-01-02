@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
   "apps/erp-server",
+  "crates/application",
   "crates/domain",
   "crates/infrastructure",
   "crates/shared",
@@ -12,6 +13,7 @@ version = "0.1.0"
 edition = "2024"
 
 [workspace.dependencies]
+application = { path = "crates/application" }
 infrastructure = { path = "crates/infrastructure" }
 domain = { path = "crates/domain" }
 shared = { path = "crates/shared" }

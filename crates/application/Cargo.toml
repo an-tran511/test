@@ -1,0 +1,10 @@
+[package]
+name = "application"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+domain = { workspace = true }
+infrastructure = { workspace = true }
+shared = { workspace = true }
+sqlx = { workspace = true }
