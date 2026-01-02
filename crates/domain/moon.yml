@@ -1,0 +1,8 @@
+layer: "library"
+language: "rust"
+stack: backend
+tags:
+  - "rust"
+  - "axum"
+  - "sqlx"
+  - "utoipa"

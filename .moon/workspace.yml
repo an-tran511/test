@@ -6,7 +6,9 @@ $schema: "./cache/schemas/workspace.json"
 projects:
   web: "./apps/erp-web"
   server: "./apps/erp-server"
-  infrastructure: "./crates/infrastructure"
+  server-infrastructure: "./crates/infrastructure"
+  server-domain: "./crates/domain"
+  server-shared: "./crates/shared"
 
 vcs:
   manager: "git"

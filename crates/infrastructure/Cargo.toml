@@ -1,8 +1,12 @@
 [package]
 name = "infrastructure"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
 
 [dependencies]
+domain = { workspace = true }
+shared = { workspace = true }
+
+async-trait = { workspace = true }
 serde = { workspace = true }
 sqlx = { workspace = true }

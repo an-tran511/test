@@ -1,0 +1,13 @@
+[package]
+name = "domain"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+shared = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+utoipa = { workspace = true }

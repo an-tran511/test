@@ -1,9 +1,20 @@
 [workspace]
 resolver = "2"
-members = ["apps/erp-server", "crates/infrastructure"]
+members = [
+  "apps/erp-server",
+  "crates/domain",
+  "crates/infrastructure",
+  "crates/shared",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
 
 [workspace.dependencies]
 infrastructure = { path = "crates/infrastructure" }
+domain = { path = "crates/domain" }
+shared = { path = "crates/shared" }
 
 # Async
 tokio = { version = "1.48.0", features = ["full"] }
