@@ -15,7 +15,8 @@
   "dependencies": {
     "@mantine/core": "^8.3.10",
     "@mantine/hooks": "^8.3.10",
-    "@tanstack/react-devtools": "^0.9.0",
+    "@tanstack/react-query": "^5.90.16",
+    "@tanstack/react-query-devtools": "^5.91.2",
     "@tanstack/react-router": "^1.144.0",
     "lucide-react": "^0.562.0",
     "react": "^19.2.3",
@@ -28,6 +29,8 @@
     "@rsbuild/plugin-react": "^1.4.2",
     "@rsbuild/plugin-svgr": "^1.2.3",
     "@rstest/core": "^0.7.2",
+    "@tanstack/eslint-plugin-query": "^5.91.2",
+    "@tanstack/react-devtools": "^0.9.0",
     "@tanstack/react-router-devtools": "^1.144.0",
     "@tanstack/router-plugin": "^1.145.2",
     "@testing-library/dom": "^10.4.1",

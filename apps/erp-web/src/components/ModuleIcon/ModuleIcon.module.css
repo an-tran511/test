@@ -3,6 +3,8 @@
   display: inline-flex;
   align-items: center;
   padding: 0;
+  left: -0.25rem;
+  position: relative;
 
   transition:
     background-color 150ms ease,

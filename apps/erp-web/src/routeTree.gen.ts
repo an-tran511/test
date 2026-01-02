@@ -13,6 +13,7 @@ import { Route as AppshellRouteImport } from './routes/_appshell'
 import { Route as AppshellIndexRouteImport } from './routes/_appshell.index'
 import { Route as AppshellDirectoryHeaderRouteImport } from './routes/_appshell.directory/_header'
 import { Route as AppshellDirectoryHeaderIndexRouteImport } from './routes/_appshell.directory/_header.index'
+import { Route as AppshellDirectoryHeaderCompaniesIndexRouteImport } from './routes/_appshell.directory/_header.companies/index'
 
 const AppshellRoute = AppshellRouteImport.update({
   id: '/_appshell',
@@ -34,15 +35,23 @@ const AppshellDirectoryHeaderIndexRoute =
     path: '/',
     getParentRoute: () => AppshellDirectoryHeaderRoute,
   } as any)
+const AppshellDirectoryHeaderCompaniesIndexRoute =
+  AppshellDirectoryHeaderCompaniesIndexRouteImport.update({
+    id: '/companies/',
+    path: '/companies/',
+    getParentRoute: () => AppshellDirectoryHeaderRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppshellIndexRoute
   '/directory': typeof AppshellDirectoryHeaderRouteWithChildren
   '/directory/': typeof AppshellDirectoryHeaderIndexRoute
+  '/directory/companies': typeof AppshellDirectoryHeaderCompaniesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppshellIndexRoute
   '/directory': typeof AppshellDirectoryHeaderIndexRoute
+  '/directory/companies': typeof AppshellDirectoryHeaderCompaniesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -50,18 +59,20 @@ export interface FileRoutesById {
   '/_appshell/': typeof AppshellIndexRoute
   '/_appshell/directory/_header': typeof AppshellDirectoryHeaderRouteWithChildren
   '/_appshell/directory/_header/': typeof AppshellDirectoryHeaderIndexRoute
+  '/_appshell/directory/_header/companies/': typeof AppshellDirectoryHeaderCompaniesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/directory' | '/directory/'
+  fullPaths: '/' | '/directory' | '/directory/' | '/directory/companies'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/directory'
+  to: '/' | '/directory' | '/directory/companies'
   id:
     | '__root__'
     | '/_appshell'
     | '/_appshell/'
     | '/_appshell/directory/_header'
     | '/_appshell/directory/_header/'
+    | '/_appshell/directory/_header/companies/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -98,16 +109,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppshellDirectoryHeaderIndexRouteImport
       parentRoute: typeof AppshellDirectoryHeaderRoute
     }
+    '/_appshell/directory/_header/companies/': {
+      id: '/_appshell/directory/_header/companies/'
+      path: '/companies'
+      fullPath: '/directory/companies'
+      preLoaderRoute: typeof AppshellDirectoryHeaderCompaniesIndexRouteImport
+      parentRoute: typeof AppshellDirectoryHeaderRoute
+    }
   }
 }
 
 interface AppshellDirectoryHeaderRouteChildren {
   AppshellDirectoryHeaderIndexRoute: typeof AppshellDirectoryHeaderIndexRoute
+  AppshellDirectoryHeaderCompaniesIndexRoute: typeof AppshellDirectoryHeaderCompaniesIndexRoute
 }
 
 const AppshellDirectoryHeaderRouteChildren: AppshellDirectoryHeaderRouteChildren =
   {
     AppshellDirectoryHeaderIndexRoute: AppshellDirectoryHeaderIndexRoute,
+    AppshellDirectoryHeaderCompaniesIndexRoute:
+      AppshellDirectoryHeaderCompaniesIndexRoute,
   }
 
 const AppshellDirectoryHeaderRouteWithChildren =
