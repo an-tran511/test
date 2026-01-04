@@ -1,12 +1,16 @@
+import { getContext } from '@/lib/tanstack-query/get-context';
 import { TanStackDevtools } from '@tanstack/react-devtools';
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
-import { createRootRoute, Outlet } from '@tanstack/react-router';
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 
-export const Route = createRootRoute({
-  component: RootComponent,
-});
+type TanStackQueryProviderContext = ReturnType<typeof getContext>;
 
+export const Route = createRootRouteWithContext<TanStackQueryProviderContext>()(
+  {
+    component: RootComponent,
+  },
+);
 function RootComponent() {
   return (
     <>

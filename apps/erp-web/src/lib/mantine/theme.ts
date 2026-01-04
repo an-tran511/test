@@ -1,4 +1,4 @@
-import classes from '@/components/Button/Button.module.css';
+import classes from '@/components/ui/Button/Button.module.css';
 import { Button, createTheme } from '@mantine/core';
 
 export const theme = createTheme({

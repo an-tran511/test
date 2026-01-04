@@ -1,0 +1,35 @@
+{
+  "name": "@erp/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.23.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./valibot": {
+      "types": "./dist/valibot.gen.d.ts",
+      "import": "./dist/valibot.gen.js"
+    },
+    "./query-options": {
+      "types": "./dist/@tanstack/react-query.gen.d.ts",
+      "import": "./dist/@tanstack/react-query.gen.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.16",
+    "ky": "^1.14.2",
+    "valibot": "^1.2.0"
+  }
+}

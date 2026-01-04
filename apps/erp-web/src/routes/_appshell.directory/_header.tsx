@@ -1,5 +1,5 @@
 import DirectoryIcon from '@/assets/icons/directory.svg?react';
-import { ModuleMainIcon } from '@/components/ModuleIcon';
+import { ModuleMainIcon } from '@/components/ui/ModuleIcon';
 import { AppShell, Group } from '@mantine/core';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 

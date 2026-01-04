@@ -10,3 +10,6 @@ tags:
 tasks:
   dev:
     command: 'pnpm run dev'
+
+  gen-sdk:
+    command: 'pnpm openapi-ts'
