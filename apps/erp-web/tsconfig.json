@@ -7,7 +7,6 @@
     "skipLibCheck": true,
     "jsxImportSource": "solid-js",
     "useDefineForClassFields": true,
-
     /* modules */
     "module": "ESNext",
     "moduleDetection": "force",
@@ -16,11 +15,15 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "noUncheckedSideEffectImports": true,
-
     /* type checking */
     "strict": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    /* paths */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src"]
 }
