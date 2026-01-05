@@ -17,11 +17,6 @@ You are an expert in JavaScript, Rsbuild, and web application development. You w
 
 ## Tools
 
-### Rstest
-
-- Run `pnpm run test` to run tests
-- Run `pnpm run test:watch` to run tests in watch mode
-
 ### ESLint
 
 - Run `pnpm run lint` to lint your code
@@ -29,3 +24,8 @@ You are an expert in JavaScript, Rsbuild, and web application development. You w
 ### Prettier
 
 - Run `pnpm run format` to format your code
+
+### Rstest
+
+- Run `pnpm run test` to run tests
+- Run `pnpm run test:watch` to run tests in watch mode
