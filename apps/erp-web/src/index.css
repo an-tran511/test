@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+/* Radix palettes */
+@import "@radix-ui/colors/gray.css";
+@import "@radix-ui/colors/gray-dark.css";
+@import "@radix-ui/colors/indigo.css";
+@import "@radix-ui/colors/indigo-dark.css";
+@import "@radix-ui/colors/red.css";
+@import "@radix-ui/colors/red-dark.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ================================
+   Light theme
+================================ */
+:root {
+  --background: var(--gray-1);
+  --foreground: var(--gray-12);
+
+  --card: var(--gray-1);
+  --card-foreground: var(--gray-12);
+
+  --popover: var(--gray-1);
+  --popover-foreground: var(--gray-12);
+
+  --primary: var(--indigo-9);
+  --primary-foreground: white;
+
+  --secondary: var(--indigo-3);
+  --secondary-foreground: var(--indigo-11);
+
+  --muted: var(--gray-2);
+  --muted-foreground: var(--gray-9);
+
+  --accent: var(--gray-3);
+  --accent-foreground: var(--gray-11);
+
+  --destructive: var(--red-9);
+
+  --border: var(--gray-6);
+  --input: var(--gray-6);
+  --ring: var(--indigo-8);
+
+  /* Charts */
+  --chart-1: var(--indigo-7);
+  --chart-2: var(--indigo-9);
+  --chart-3: var(--indigo-10);
+  --chart-4: var(--indigo-11);
+  --chart-5: var(--indigo-12);
+
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar: var(--gray-2);
+  --sidebar-foreground: var(--gray-12);
+  --sidebar-primary: var(--indigo-9);
+  --sidebar-primary-foreground: white;
+  --sidebar-accent: var(--gray-3);
+  --sidebar-accent-foreground: var(--gray-11);
+  --sidebar-border: var(--gray-6);
+  --sidebar-ring: var(--indigo-8);
+}
+
+/* ================================
+   Dark theme
+================================ */
+.dark {
+  --background: var(--gray-1);
+  --foreground: var(--gray-12);
+
+  --card: var(--gray-2);
+  --card-foreground: var(--gray-12);
+
+  --popover: var(--gray-2);
+  --popover-foreground: var(--gray-12);
+
+  --primary: var(--indigo-9);
+  --primary-foreground: white;
+
+  --secondary: var(--indigo-4);
+  --secondary-foreground: var(--indigo-12);
+
+  --muted: var(--gray-3);
+  --muted-foreground: var(--gray-9);
+
+  --accent: var(--gray-4);
+  --accent-foreground: var(--gray-12);
+
+  --destructive: var(--red-9);
+
+  --border: var(--gray-6);
+  --input: var(--gray-6);
+  --ring: var(--indigo-8);
+
+  /* Charts */
+  --chart-1: var(--indigo-7);
+  --chart-2: var(--indigo-9);
+  --chart-3: var(--indigo-10);
+  --chart-4: var(--indigo-11);
+  --chart-5: var(--indigo-12);
+
+  /* Sidebar */
+  --sidebar: var(--gray-2);
+  --sidebar-foreground: var(--gray-12);
+  --sidebar-primary: var(--indigo-9);
+  --sidebar-primary-foreground: white;
+  --sidebar-accent: var(--gray-4);
+  --sidebar-accent-foreground: var(--gray-12);
+  --sidebar-border: var(--gray-6);
+  --sidebar-ring: var(--indigo-8);
+}
+
+/* ================================
+   Tailwind v4 theme tokens
+================================ */
+@theme inline {
+  --font-sans: "Inter Variable", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* ================================
+   Base styles
+================================ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply font-sans bg-background text-foreground;
+  }
+}
+
+@theme inline {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* Custom variants */
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

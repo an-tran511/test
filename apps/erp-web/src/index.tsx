@@ -3,6 +3,8 @@ import { RouterProvider, createRouter } from "@tanstack/solid-router";
 
 import { routeTree } from "@/routeTree.gen";
 
+import "@/index.css";
+
 const router = createRouter({ routeTree });
 
 // Register the router instance for type safety
