@@ -1,0 +1,15 @@
+layer: "application"
+language: "typescript"
+stack: frontend
+tags:
+  - "react"
+  - "mantine"
+  - "tanstack"
+  - "rsbuild"
+
+tasks:
+  dev:
+    command: "pnpm run dev"
+
+  gen-sdk:
+    command: "pnpm openapi-ts"

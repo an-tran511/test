@@ -16,6 +16,8 @@
    Light theme
 ================================ */
 :root {
+  --header-height: 3rem;
+
   --background: var(--gray-1);
   --foreground: var(--gray-12);
 
