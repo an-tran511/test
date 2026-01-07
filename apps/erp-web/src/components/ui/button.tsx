@@ -42,7 +42,7 @@ const buttonVariants = cva(
  * Types
  * ------------------------------------------ */
 
-type ButtonProps = {
+export type ButtonProps = {
   as?: keyof JSX.IntrinsicElements;
   class?: string;
 } & VariantProps<typeof buttonVariants> &
