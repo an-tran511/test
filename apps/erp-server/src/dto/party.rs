@@ -5,8 +5,8 @@ use utoipa::IntoParams;
 #[derive(Debug, Clone, Deserialize, IntoParams)]
 pub struct CompanyListRequest {
     #[param(minimum = 1, default = 1)]
-    pub page: Option<u32>,
+    pub page: u32,
 
     #[param(minimum = 1, maximum = 100, default = 20)]
-    pub page_size: Option<u32>,
+    pub page_size: u32,
 }

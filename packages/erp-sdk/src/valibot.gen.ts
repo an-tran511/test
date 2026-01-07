@@ -24,35 +24,32 @@ export const vPaginationMeta = v.object({
   page: v.pipe(
     v.number(),
     v.integer(),
-    v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2^31"),
-    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2^31-1"),
     v.minValue(0),
+    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
   ),
   pageSize: v.pipe(
     v.number(),
     v.integer(),
-    v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2^31"),
-    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2^31-1"),
     v.minValue(0),
+    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
   ),
   totalItems: v.pipe(
     v.union([v.number(), v.string(), v.bigint()]),
     v.transform((x) => BigInt(x)),
     v.minValue(
       BigInt("-9223372036854775808"),
-      "Invalid value: Expected int64 to be >= -2^63",
+      "Invalid value: Expected int64 to be >= -9223372036854775808",
     ),
     v.maxValue(
       BigInt("9223372036854775807"),
-      "Invalid value: Expected int64 to be <= 2^63-1",
+      "Invalid value: Expected int64 to be <= 9223372036854775807",
     ),
   ),
   totalPages: v.pipe(
     v.number(),
     v.integer(),
-    v.minValue(-2147483648, "Invalid value: Expected int32 to be >= -2^31"),
-    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2^31-1"),
     v.minValue(0),
+    v.maxValue(2147483647, "Invalid value: Expected int32 to be <= 2147483647"),
   ),
 });
 
@@ -75,55 +72,24 @@ export const vPartyType = v.picklist(["person", "company"]);
 export const vListCompaniesData = v.object({
   body: v.optional(v.never()),
   path: v.optional(v.never()),
-  query: v.optional(
-    v.object({
-      page: v.optional(
-        v.union([
-          v.optional(
-            v.pipe(
-              v.number(),
-              v.integer(),
-              v.minValue(
-                -2147483648,
-                "Invalid value: Expected int32 to be >= -2^31",
-              ),
-              v.maxValue(
-                2147483647,
-                "Invalid value: Expected int32 to be <= 2^31-1",
-              ),
-              v.minValue(1),
-            ),
-            1,
-          ),
-          v.null(),
-        ]),
-        1,
+  query: v.object({
+    page: v.optional(
+      v.pipe(
+        v.number(),
+        v.integer(),
+        v.minValue(1),
+        v.maxValue(
+          2147483647,
+          "Invalid value: Expected int32 to be <= 2147483647",
+        ),
       ),
-      page_size: v.optional(
-        v.union([
-          v.optional(
-            v.pipe(
-              v.number(),
-              v.integer(),
-              v.minValue(
-                -2147483648,
-                "Invalid value: Expected int32 to be >= -2^31",
-              ),
-              v.maxValue(
-                2147483647,
-                "Invalid value: Expected int32 to be <= 2^31-1",
-              ),
-              v.minValue(1),
-              v.maxValue(100),
-            ),
-            20,
-          ),
-          v.null(),
-        ]),
-        20,
-      ),
-    }),
-  ),
+      1,
+    ),
+    page_size: v.optional(
+      v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100)),
+      20,
+    ),
+  }),
 });
 
 /**

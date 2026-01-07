@@ -50,9 +50,9 @@ export type PartyType = (typeof PartyType)[keyof typeof PartyType];
 export type ListCompaniesData = {
   body?: never;
   path?: never;
-  query?: {
-    page?: number | null;
-    page_size?: number | null;
+  query: {
+    page: number;
+    page_size: number;
   };
   url: "/companies";
 };

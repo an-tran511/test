@@ -29,16 +29,14 @@ export type Options<
  * List companies with pagination
  */
 export const listCompanies = <ThrowOnError extends boolean = false>(
-  options?: Options<ListCompaniesData, ThrowOnError>,
+  options: Options<ListCompaniesData, ThrowOnError>,
 ) =>
-  (options?.client ?? client).get<
-    ListCompaniesResponses,
-    unknown,
-    ThrowOnError
-  >({
-    requestValidator: async (data) =>
-      await v.parseAsync(vListCompaniesData, data),
-    responseTransformer: listCompaniesResponseTransformer,
-    url: "/companies",
-    ...options,
-  });
+  (options.client ?? client).get<ListCompaniesResponses, unknown, ThrowOnError>(
+    {
+      requestValidator: async (data) =>
+        await v.parseAsync(vListCompaniesData, data),
+      responseTransformer: listCompaniesResponseTransformer,
+      url: "/companies",
+      ...options,
+    },
+  );

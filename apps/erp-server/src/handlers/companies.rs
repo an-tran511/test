@@ -29,8 +29,8 @@ pub async fn list_companies(
     let input = ListPagainatedPartiesInput {
         criteria: PartyCriteria::company(),
         params: PaginationParams {
-            page: query.page,
-            page_size: query.page_size,
+            page: Some(query.page),
+            page_size: Some(query.page_size),
         },
     };
 

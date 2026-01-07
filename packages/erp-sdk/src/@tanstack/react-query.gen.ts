@@ -51,13 +51,13 @@ const createQueryKey = <TOptions extends Options>(
   return [params];
 };
 
-export const listCompaniesQueryKey = (options?: Options<ListCompaniesData>) =>
+export const listCompaniesQueryKey = (options: Options<ListCompaniesData>) =>
   createQueryKey("listCompanies", options);
 
 /**
  * List companies with pagination
  */
-export const listCompaniesOptions = (options?: Options<ListCompaniesData>) =>
+export const listCompaniesOptions = (options: Options<ListCompaniesData>) =>
   queryOptions<
     ListCompaniesResponse,
     DefaultError,
@@ -111,7 +111,7 @@ const createInfiniteParams = <
 };
 
 export const listCompaniesInfiniteQueryKey = (
-  options?: Options<ListCompaniesData>,
+  options: Options<ListCompaniesData>,
 ): QueryKey<Options<ListCompaniesData>> =>
   createQueryKey("listCompanies", options, true);
 
@@ -119,7 +119,7 @@ export const listCompaniesInfiniteQueryKey = (
  * List companies with pagination
  */
 export const listCompaniesInfiniteOptions = (
-  options?: Options<ListCompaniesData>,
+  options: Options<ListCompaniesData>,
 ) =>
   infiniteQueryOptions<
     ListCompaniesResponse,
@@ -127,7 +127,6 @@ export const listCompaniesInfiniteOptions = (
     InfiniteData<ListCompaniesResponse>,
     QueryKey<Options<ListCompaniesData>>,
     | number
-    | null
     | Pick<
         QueryKey<Options<ListCompaniesData>>[0],
         "body" | "headers" | "path" | "query"
