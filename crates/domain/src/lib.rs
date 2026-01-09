@@ -14,3 +14,9 @@ pub mod party {
     pub use party::Party;
     pub use repository::PartyRepository;
 }
+
+pub mod country {
+    pub mod repository;
+
+    pub use repository::CountryRepository;
+}

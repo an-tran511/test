@@ -113,6 +113,54 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Companies"
+        ],
+        "summary": "Create a new company",
+        "operationId": "create_company",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCompanyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Company created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Generic API success response wrapper.",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Meta"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -162,6 +210,32 @@
               "null"
             ],
             "format": "date"
+          },
+          "legalName": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateCompanyRequest": {
+        "type": "object",
+        "description": "Request body for creating a company.",
+        "required": [
+          "displayName",
+          "legalName",
+          "countryCode"
+        ],
+        "properties": {
+          "countryCode": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "incorporationDate": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "legalName": {
             "type": "string"
