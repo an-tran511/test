@@ -1,10 +1,12 @@
 use async_trait::async_trait;
-use domain::party::{repository::PartyRepository, Party, PartyCriteria, PartyStatus, PartyType};
+use domain::party::{
+    CreatePartyInput, Party, PartyCriteria, PartyRepository, PartyStatus, PartyType,
+};
 use shared::{
     error::AppError,
     pagination::{PaginationMeta, PaginationParams},
 };
-use sqlx::{types::Uuid, Acquire, Postgres, QueryBuilder};
+use sqlx::{Acquire, Postgres, QueryBuilder, types::Uuid};
 
 #[derive(Default)]
 pub struct PartyRepositoryImpl {}
@@ -90,5 +92,61 @@ impl PartyRepository for PartyRepositoryImpl {
         let parties = rows.into_iter().map(Party::from).collect();
         let pagination = PaginationMeta::new(params.page(), params.page_size(), total_items);
         Ok((parties, pagination))
+    }
+
+    async fn create<'a, E>(&self, executor: E, input: CreatePartyInput) -> Result<Party, AppError>
+    where
+        E: Acquire<'a, Database = Postgres> + Send,
+    {
+        let mut conn = executor.acquire().await?;
+        let mut tx = conn.begin().await?;
+
+        // Insert base party row
+        let row: PartyRow = sqlx::query_as!(
+            PartyRow,
+            r#"
+                    INSERT INTO party (display_name, party_type, status)
+                    VALUES ($1, $2, $3)
+                    RETURNING
+                      id,
+                      display_name,
+                      party_type AS "party_type: PartyType",
+                      status AS "status: PartyStatus"
+                "#,
+            input.display_name,
+            input.party_type as PartyType,
+            input.status as PartyStatus,
+        )
+        .fetch_one(&mut *tx)
+        .await?;
+
+        // If we have a company profile, insert into party_company table
+        if let Some(ref company) = input.company {
+            sqlx::query!(
+                r#"
+                  INSERT INTO party_company (id, legal_name, incorporation_date, country_code)
+                  VALUES ($1, $2, $3, $4)
+                "#,
+                row.id,
+                company.legal_name,
+                company.incorporation_date,
+                company.country_code,
+            )
+            .execute(&mut *tx)
+            .await?;
+        }
+
+        // TODO: Insert identifiers into company_identifier table when needed
+
+        tx.commit().await?;
+
+        Ok(Party {
+            id: row.id,
+            display_name: row.display_name,
+            party_type: row.party_type,
+            status: row.status,
+            company: input.company.clone(),
+            identifiers: vec![],
+        })
     }
 }

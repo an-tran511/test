@@ -11,12 +11,13 @@ tasks:
   dev:
     command: "cargo run"
     options:
-      envFile: ".env.dev"
+      runFromWorkspaceRoot: true
+      envFile: ".env"
   migrate:
     command: "sqlx"
     options:
       runFromWorkspaceRoot: true
-      envFile: ".env.dev"
+      envFile: ".env"
       cache: false
     args:
       - migrate

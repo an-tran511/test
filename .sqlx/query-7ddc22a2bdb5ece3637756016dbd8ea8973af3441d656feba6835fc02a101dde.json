@@ -1,0 +1,96 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n                    INSERT INTO party (display_name, party_type, status)\n                    VALUES ($1, $2, $3)\n                    RETURNING\n                      id,\n                      display_name,\n                      party_type AS \"party_type: PartyType\",\n                      status AS \"status: PartyStatus\"\n                ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "display_name",
+        "type_info": {
+          "Custom": {
+            "name": "citext",
+            "kind": "Simple"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "party_type: PartyType",
+        "type_info": {
+          "Custom": {
+            "name": "party_type",
+            "kind": {
+              "Enum": [
+                "person",
+                "company"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "status: PartyStatus",
+        "type_info": {
+          "Custom": {
+            "name": "party_status",
+            "kind": {
+              "Enum": [
+                "active",
+                "inactive",
+                "suspended",
+                "blocked"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "citext",
+            "kind": "Simple"
+          }
+        },
+        {
+          "Custom": {
+            "name": "party_type",
+            "kind": {
+              "Enum": [
+                "person",
+                "company"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "party_status",
+            "kind": {
+              "Enum": [
+                "active",
+                "inactive",
+                "suspended",
+                "blocked"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7ddc22a2bdb5ece3637756016dbd8ea8973af3441d656feba6835fc02a101dde"
+}

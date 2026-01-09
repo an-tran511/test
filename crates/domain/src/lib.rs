@@ -10,6 +10,7 @@ pub mod party {
     pub use criteria::PartyCriteria;
     pub use enums::{PartyStatus, PartyType};
     pub use identifier::CompanyIdentifier;
+    pub use party::CreatePartyInput;
     pub use party::Party;
     pub use repository::PartyRepository;
 }
