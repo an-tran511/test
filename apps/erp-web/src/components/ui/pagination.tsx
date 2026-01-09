@@ -1,4 +1,5 @@
-import { splitProps, type JSX, type ParentComponent } from "solid-js";
+import { For, splitProps, type JSX, type ParentComponent } from "solid-js";
+import { Pagination as ArkPagination } from "@ark-ui/solid/pagination";
 import { cn } from "@/lib/utils";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import {
@@ -7,28 +8,43 @@ import {
   MoreHorizontalIcon,
 } from "lucide-solid";
 
-// Base Pagination wrapper
+// Base Pagination wrapper - uses Ark UI Root
 export interface PaginationProps extends JSX.HTMLAttributes<HTMLElement> {
   class?: string;
+  count?: number;
+  pageSize?: number;
+  page?: number;
+  onPageChange?: (details: { page: number }) => void;
+  siblingCount?: number;
 }
 
 export const Pagination: ParentComponent<PaginationProps> = (props) => {
-  const [local, others] = splitProps(props, ["class", "children"]);
+  const [local, others] = splitProps(props, [
+    "class",
+    "children",
+    "count",
+    "pageSize",
+    "page",
+    "onPageChange",
+    "siblingCount",
+  ]);
 
   return (
-    <nav
-      role="navigation"
-      aria-label="pagination"
-      data-slot="pagination"
+    <ArkPagination.Root
+      count={local.count ?? 0}
+      pageSize={local.pageSize ?? 10}
+      page={local.page}
+      onPageChange={local.onPageChange}
+      siblingCount={local.siblingCount ?? 1}
       class={cn("mx-auto flex w-full justify-center", local.class)}
       {...others}
     >
       {local.children}
-    </nav>
+    </ArkPagination.Root>
   );
 };
 
-// Pagination content (list container)
+// Pagination content (list container) - styled wrapper for Context
 export interface PaginationContentProps extends JSX.HTMLAttributes<HTMLUListElement> {
   class?: string;
 }
@@ -62,102 +78,160 @@ export const PaginationItem: ParentComponent<PaginationItemProps> = (props) => {
   );
 };
 
-// Pagination link
-export interface PaginationLinkProps extends Omit<
-  JSX.AnchorHTMLAttributes<HTMLAnchorElement>,
-  "size"
-> {
+// Pagination link - wraps Ark UI Item
+export interface PaginationLinkProps {
   isActive?: boolean;
   size?: ButtonProps["size"];
   class?: string;
+  type?: "page";
+  value: number;
 }
 
 export const PaginationLink: ParentComponent<PaginationLinkProps> = (props) => {
-  const [local, others] = splitProps(props, [
+  const [local] = splitProps(props, [
     "class",
     "isActive",
     "size",
     "children",
+    "type",
+    "value",
   ]);
 
   return (
-    <Button
-      as="a"
-      variant={local.isActive ? "outline" : "ghost"}
-      size={local.size || "sm"}
-      class={cn(local.class)}
-      aria-current={local.isActive ? "page" : undefined}
-      data-slot="pagination-link"
-      data-active={local.isActive}
-      {...(others as ButtonProps)}
-    >
-      {local.children}
-    </Button>
+    <ArkPagination.Item type={local.type ?? "page"} value={local.value}>
+      <Button
+        as="a"
+        variant={local.isActive ? "outline" : "ghost"}
+        size={local.size || "sm"}
+        class={cn(local.class)}
+        aria-current={local.isActive ? "page" : undefined}
+        data-slot="pagination-link"
+        data-active={local.isActive}
+      >
+        {local.children}
+      </Button>
+    </ArkPagination.Item>
   );
 };
 
-// Pagination previous button
-export type PaginationPreviousProps = PaginationLinkProps;
+// Pagination previous button - wraps Ark UI PrevTrigger
+export type PaginationPreviousProps = Omit<
+  JSX.ButtonHTMLAttributes<HTMLButtonElement>,
+  "size"
+> & {
+  size?: ButtonProps["size"];
+  class?: string;
+};
 
 export const PaginationPrevious: ParentComponent<PaginationPreviousProps> = (
   props,
 ) => {
-  const [local, others] = splitProps(props, ["class", "children"]);
+  const [local, others] = splitProps(props, ["class", "children", "size"]);
 
   return (
-    <PaginationLink
-      aria-label="Go to previous page"
-      size="default"
-      class={cn("pl-1.5!", local.class)}
-      {...others}
-    >
-      <ChevronLeftIcon data-icon="inline-start" />
-      <span class="hidden sm:block">{local.children || "Previous"}</span>
-    </PaginationLink>
+    <ArkPagination.PrevTrigger {...others}>
+      <Button
+        variant="ghost"
+        size={local.size || "default"}
+        class={cn("pl-1.5!", local.class)}
+        aria-label="Go to previous page"
+      >
+        <ChevronLeftIcon data-icon="inline-start" />
+        <span class="hidden sm:block">{local.children || "Previous"}</span>
+      </Button>
+    </ArkPagination.PrevTrigger>
   );
 };
 
-// Pagination next button
-export type PaginationNextProps = PaginationLinkProps;
+// Pagination next button - wraps Ark UI NextTrigger
+export type PaginationNextProps = Omit<
+  JSX.ButtonHTMLAttributes<HTMLButtonElement>,
+  "size"
+> & {
+  size?: ButtonProps["size"];
+  class?: string;
+};
 
 export const PaginationNext: ParentComponent<PaginationNextProps> = (props) => {
-  const [local, others] = splitProps(props, ["class", "children"]);
+  const [local, others] = splitProps(props, ["class", "children", "size"]);
 
   return (
-    <PaginationLink
-      aria-label="Go to next page"
-      size="default"
-      class={cn("pr-1.5!", local.class)}
-      {...others}
-    >
-      <span class="hidden sm:block">{local.children || "Next"}</span>
-      <ChevronRightIcon data-icon="inline-end" />
-    </PaginationLink>
+    <ArkPagination.NextTrigger {...others}>
+      <Button
+        variant="ghost"
+        size={local.size || "default"}
+        class={cn("pr-1.5!", local.class)}
+        aria-label="Go to next page"
+      >
+        <span class="hidden sm:block">{local.children || "Next"}</span>
+        <ChevronRightIcon data-icon="inline-end" />
+      </Button>
+    </ArkPagination.NextTrigger>
   );
 };
 
-// Pagination ellipsis
-export interface PaginationEllipsisProps extends JSX.HTMLAttributes<HTMLSpanElement> {
+// Pagination ellipsis - wraps Ark UI Ellipsis
+export interface PaginationEllipsisProps {
   class?: string;
+  index: number;
 }
 
 export const PaginationEllipsis: ParentComponent<PaginationEllipsisProps> = (
   props,
 ) => {
-  const [local, others] = splitProps(props, ["class"]);
+  const [local] = splitProps(props, ["class", "index", "children"]);
 
   return (
-    <span
-      aria-hidden
-      data-slot="pagination-ellipsis"
-      class={cn(
-        'size-8 flex items-center justify-center [&_svg:not([class*="size-"])]:size-4',
-        local.class,
+    <ArkPagination.Ellipsis index={local.index}>
+      <span
+        aria-hidden
+        data-slot="pagination-ellipsis"
+        class={cn(
+          'size-8 flex items-center justify-center [&_svg:not([class*="size-"])]:size-4',
+          local.class,
+        )}
+      >
+        <MoreHorizontalIcon />
+        <span class="sr-only">More pages</span>
+      </span>
+    </ArkPagination.Ellipsis>
+  );
+};
+
+// Helper component for rendering pagination pages using Context
+export interface PaginationPagesProps {
+  class?: string;
+}
+
+export const PaginationPages: ParentComponent<PaginationPagesProps> = (
+  props,
+) => {
+  const [local] = splitProps(props, ["class", "children"]);
+
+  return (
+    <ArkPagination.Context>
+      {(api) => (
+        <For each={api().pages}>
+          {(page, index) =>
+            page.type === "page" ? (
+              <PaginationItem>
+                <PaginationLink
+                  type={page.type}
+                  value={page.value}
+                  isActive={api().page === page.value}
+                  class={local.class}
+                >
+                  {page.value}
+                </PaginationLink>
+              </PaginationItem>
+            ) : (
+              <PaginationItem>
+                <PaginationEllipsis index={index()} />
+              </PaginationItem>
+            )
+          }
+        </For>
       )}
-      {...others}
-    >
-      <MoreHorizontalIcon />
-      <span class="sr-only">More pages</span>
-    </span>
+    </ArkPagination.Context>
   );
 };

@@ -5,7 +5,7 @@ import {
   type InfiniteData,
   infiniteQueryOptions,
   queryOptions,
-} from "@tanstack/react-query";
+} from "@tanstack/solid-query";
 
 import { client } from "../client.gen";
 import { listCompanies, type Options } from "../sdk.gen";

@@ -6,10 +6,10 @@ export function AppMain(props: { children: JSX.Element }) {
       class="
         pt-(--header-height)
         min-h-dvh
-        bg-muted/40
+        grid grid-rows-[auto_auto_1fr]
       "
     >
-      <div>{props.children}</div>
+      {props.children}
     </main>
   );
 }

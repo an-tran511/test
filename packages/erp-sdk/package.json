@@ -16,8 +16,12 @@
       "import": "./dist/valibot.gen.js"
     },
     "./query-options": {
-      "types": "./dist/@tanstack/react-query.gen.d.ts",
-      "import": "./dist/@tanstack/react-query.gen.js"
+      "types": "./dist/@tanstack/solid-query.gen.d.ts",
+      "import": "./dist/@tanstack/solid-query.gen.js"
+    },
+    "./client": {
+      "types": "./dist/client.gen.d.ts",
+      "import": "./dist/client.gen.js"
     }
   },
   "files": [
@@ -28,7 +32,7 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.90.16",
+    "@tanstack/solid-query": "^5.90.19",
     "ky": "^1.14.2",
     "valibot": "^1.2.0"
   }

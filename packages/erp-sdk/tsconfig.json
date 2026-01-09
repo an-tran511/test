@@ -2,8 +2,6 @@
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src",
-    "declaration": true,
-    "declarationMap": true,
     "emitDeclarationOnly": false,
     "module": "ESNext",
     "moduleResolution": "Bundler",
@@ -11,7 +9,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }

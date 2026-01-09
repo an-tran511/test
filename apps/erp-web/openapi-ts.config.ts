@@ -27,6 +27,6 @@ export default defineConfig({
         response: false,
       },
     },
-    "@tanstack/react-query",
+    "@tanstack/solid-query",
   ],
 });

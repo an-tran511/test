@@ -16,4 +16,14 @@ export default defineConfig({
       plugins: [tanstackRouter({ target: "solid", autoCodeSplitting: true })],
     },
   },
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://localhost:8080", // your outer backend
+        pathRewrite: { "^/api": "" },
+        changeOrigin: true,
+        secure: true,
+      },
+    },
+  },
 });
